@@ -12,7 +12,8 @@ Works with Claude Code, Claude.ai, Codex, Cursor, Gemini CLI, and any agent that
   - never declares a global `API`;
   - guards every frame hop, so a cross-origin LMS frame cannot break it;
   - renders before the LMS handshake;
-  - reports 1.2 scores as percentages, so mastery checks work.
+  - reports scores as 0-100 percentages, so mastery checks and LMS grades come out right;
+  - fits answers to each interaction type's format, so strict LMSs do not drop them.
 - **Check** a folder or any existing SCORM zip, including exports from other authoring tools. It catches:
   - a manifest nested inside a folder, and identifiers copied from templates;
   - missing files, and references whose letter case differs from the file;
@@ -20,6 +21,19 @@ Works with Claude Code, Claude.ai, Codex, Cursor, Gemini CLI, and any agent that
   - globals that would replace a host's API object;
   - packages that launch but are never tracked.
 - **Preview** in a local test LMS that exposes the matching API, logs every call with its error code, and supports relaunch and resume, so you can confirm tracking before uploading.
+
+## Tested in
+
+The packages and the runtime were tested end to end in these LMSs in December 2026. The tests covered upload, launch, completion, score, passed or failed against a mastery score, and per-question answers.
+
+| LMS | SCORM 1.2 | SCORM 2004 | Notes |
+| --- | --- | --- | --- |
+| [SCORM Cloud](https://cloud.scorm.com) | Verified | Verified | Every answer accepted with no data model errors. |
+| [Moodle](https://moodle.org) 5.x | Verified | Verified | Grade, status, and answers in the activity reports. |
+| [TalentLMS](https://www.talentlms.com) | Verified | Not supported by TalentLMS | Score and passed or failed status in learner progress. TalentLMS only accepts SCORM 1.2. |
+| [Mini Course Generator](https://minicoursegenerator.com) | Verified | | Score, status, and each answer with its question text in the learner's answer sheet. |
+
+Platform quirks found during testing are in [`references/lms-notes.md`](skills/scorm-packager/references/lms-notes.md).
 
 ## Install
 

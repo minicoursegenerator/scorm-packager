@@ -11,15 +11,17 @@
 <button type="submit">Submit</button></form><p id="out"></p></main>
 <script>
 var KEY = { q1: 'a', q2: 'no' };
+var TYPE = { q1: 'choice', q2: 'true-false' };
+var PROMPT = { q1: 'What does PASS stand for?', q2: 'Use water on an electrical fire?' };
 document.getElementById('q').addEventListener('submit', function (e) {
   e.preventDefault();
   var right = 0;
-  Object.keys(KEY).forEach(function (id, i) {
+  Object.keys(KEY).forEach(function (id) {
     var el = document.querySelector('input[name=' + id + ']:checked');
     var ans = el ? el.value : '';
     var ok = ans === KEY[id];
     if (ok) right++;
-    if (window.ScormRT) ScormRT.interaction({ id: id, type: 'choice', description: 'Question ' + (i + 1), response: ans, correct: KEY[id], result: ok });
+    if (window.ScormRT) ScormRT.interaction({ id: id, type: TYPE[id], description: PROMPT[id], response: ans, correct: KEY[id], result: ok });
   });
   var pct = window.ScormRT ? ScormRT.score(right, 0, 2) : right / 2 * 100;
   document.getElementById('out').textContent = 'Score: ' + Math.round(pct) + '%';

@@ -77,6 +77,7 @@ python3 skills/scorm-packager/scripts/scorm.py check some-export.zip
 
 - [Skills for Course Creators](https://github.com/minicoursegenerator/skills-for-course-creators): a curated catalog of agent skills for educators, L&D teams, and course creators.
 - [edu-role-play](https://github.com/minicoursegenerator/edu-role-play): interactive AI role-play training activities as self-contained HTML.
+- [product-tour](https://github.com/minicoursegenerator/product-tour): turn screenshots into a click-through product tour with guided and scored test modes, packaged with this skill's runtime.
 - [Mini Course Generator](https://minicoursegenerator.com): build, share, and track interactive mini-courses, including SCORM content.
 
 ## License

@@ -6,7 +6,7 @@ Works with Claude Code, Claude.ai, Codex, Cursor, Gemini CLI, and any agent that
 
 ## What it does
 
-- **Package** a folder or a single HTML file as **SCORM 1.2** or **SCORM 2004 (4th Edition)**. The zip has its files at the root, a manifest listing every file, and an identifier that will not collide with other courses.
+- **Package** a folder or a single HTML file as **SCORM 1.2** or **SCORM 2004 (4th Edition)**. The zip has its files at the root, a manifest listing every file, and an identifier made from the title (pass `--id` to keep two courses with the same title apart).
 - **Track** what the learner did with a small runtime (`ScormRT`) that the skill can inject: completion, score, passed or failed against a mastery score, per-question answers, bookmarks, and resumable state. The runtime:
   - is the same code for 1.2 and 2004;
   - never declares a global `API`;
